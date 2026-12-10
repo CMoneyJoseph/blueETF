@@ -204,42 +204,42 @@ const pct=v=>v==null?'—':(v>0?'+':'')+v+'%';
 // 當日漲跌幅膠囊：漲紅跌綠（台股慣例）
 function dchg(v,sz){ if(v==null)return ''; const up=v>=0; return `<span style="font-size:${sz||11}px;font-weight:800;color:${up?'var(--r2c)':'var(--g0)'};margin-left:5px">${up?'▲+':'▼'}${v}%</span>`; }
 
-// 28 檔 ETF：資料庫真實快照(2026/12/09 收盤)。px=現價(還原), chg=當日漲跌幅%, r20/r60/r1=近20日/近60日/近一年報酬%(還原價計算), yield=近12月殖利率, size=規模億, k9=日K(9)
+// 28 檔 ETF：資料庫真實快照(2026/12/10 收盤)。px=現價(還原), chg=當日漲跌幅%, r20/r60/r1=近20日/近60日/近一年報酬%(還原價計算), yield=近12月殖利率, size=規模億, k9=日K(9)
 const DATA=[
- {cd:'0050',nm:'元大台灣50',type:'市值',region:'台灣',px:90.45,chg:-0.93,r20:-12.35,r60:-17.51,r1:45.09,yield:1.77,size:24284.5,k9:34},
- {cd:'006208',nm:'富邦台50',type:'市值',region:'台灣',px:203.1,chg:-1.31,r20:-12.62,r60:-17.41,r1:44.93,yield:4.25,size:4042.8,k9:33},
- {cd:'00692',nm:'富邦公司治理',type:'市值',region:'台灣',px:76.75,chg:-1.35,r20:-12.5,r60:-16.59,r1:42.79,yield:4.74,size:478.8,k9:34},
- {cd:'00922',nm:'國泰台灣領袖50',type:'市值',region:'台灣',px:32.82,chg:-1.38,r20:-12.9,r60:-18.82,r1:46.58,yield:12.49,size:723.4,k9:36},
- {cd:'00850',nm:'元大臺灣ESG永續',type:'市值',region:'台灣',px:75.4,chg:-1.11,r20:-12.68,r60:-18.37,r1:45.14,yield:4.64,size:320.7,k9:35},
- {cd:'00923',nm:'群益台ESG低碳50',type:'市值',region:'台灣',px:32.63,chg:-1.12,r20:-12.05,r60:-19.59,r1:46.13,yield:14.59,size:324.2,k9:34},
- {cd:'00888',nm:'永豐台灣ESG',type:'市值',region:'台灣',px:26.08,chg:-1.36,r20:-12.66,r60:-21.3,r1:54.5,yield:18.45,size:205.6,k9:34},
- {cd:'009816',nm:'凱基台灣TOP50',type:'市值',region:'台灣',px:13.31,chg:-1.19,r20:-13.29,r60:-17.38,r1:null,yield:null,size:null,k9:32},
- {cd:'00646',nm:'元大S&P500',type:'市值',region:'國際',px:75,chg:-0.53,r20:-4.21,r60:-1.45,r1:12.02,yield:null,size:null,k9:36},
- {cd:'00662',nm:'富邦NASDAQ',type:'市值',region:'國際',px:22.34,chg:-0.67,r20:-5.94,r60:-5.7,r1:8.76,yield:null,size:null,k9:41},
- {cd:'0056',nm:'元大高股息',type:'高息',region:'台灣',px:46.25,chg:-0.54,r20:-12.98,r60:-14.54,r1:40.28,yield:10.67,size:7330.6,k9:34},
- {cd:'00878',nm:'國泰永續高股息',type:'高息',region:'台灣',px:28.2,chg:-1.05,r20:-12.45,r60:-14.05,r1:48.19,yield:11.84,size:5819.6,k9:24},
- {cd:'00919',nm:'群益台灣精選高息',type:'高息',region:'台灣',px:27.13,chg:-0.99,r20:-13.1,r60:-13.85,r1:40.13,yield:12.61,size:5683.7,k9:22},
- {cd:'00929',nm:'復華台灣科技優息',type:'高息',region:'台灣',px:22.93,chg:-0.61,r20:-9.76,r60:-17.84,r1:44.12,yield:11.03,size:1465.5,k9:51},
- {cd:'00713',nm:'元大台灣高息低波',type:'高息',region:'台灣',px:59.2,chg:-0.34,r20:-5.96,r60:-5.17,r1:25.74,yield:6.44,size:999.6,k9:38},
- {cd:'00940',nm:'元大台灣價值高息',type:'高息',region:'台灣',px:11.18,chg:-0.89,r20:-9.55,r60:-12.79,r1:27.33,yield:5.1,size:559.1,k9:39},
- {cd:'00900',nm:'富邦特選高股息30',type:'高息',region:'台灣',px:16.64,chg:-0.48,r20:-10.3,r60:-14.01,r1:31.33,yield:5.11,size:234.5,k9:37},
- {cd:'00939',nm:'統一台灣高息動能',type:'高息',region:'台灣',px:20.78,chg:-1.05,r20:-13.27,r60:-10.85,r1:55.89,yield:5.18,size:243.1,k9:21},
- {cd:'00915',nm:'凱基優選高股息30',type:'高息',region:'台灣',px:28.24,chg:-0.95,r20:-11.36,r60:-12.6,r1:34.6,yield:6.3,size:138.4,k9:29},
- {cd:'00679B',nm:'元大美債20年',type:'債券',region:'國際',px:26.35,chg:-0.08,r20:0.92,r60:4.11,r1:1.86,yield:4.25,size:1498.7,k9:43},
- {cd:'00687B',nm:'國泰20年美債',type:'債券',region:'國際',px:27.68,chg:0,r20:0.99,r60:4.18,r1:1.95,yield:4.18,size:1046.4,k9:43},
- {cd:'00757',nm:'統一FANG+',type:'科技',region:'國際',px:126.5,chg:-0.82,r20:-6.43,r60:-7.93,r1:3.18,yield:null,size:null,k9:37},
- {cd:'0052',nm:'富邦科技',type:'科技',region:'台灣',px:52.5,chg:-0.94,r20:-12.28,r60:-17.65,r1:46.28,yield:2.28,size:1436.8,k9:34},
- {cd:'00891',nm:'中信關鍵半導體',type:'科技',region:'台灣',px:27.27,chg:-1.45,r20:-12.4,r60:-19.77,r1:63.39,yield:18.7,size:648.8,k9:40},
- {cd:'00935',nm:'野村臺灣新科技50',type:'科技',region:'台灣',px:44.4,chg:-2.16,r20:-13.53,r60:-23.57,r1:60.81,yield:6.82,size:479,k9:35},
- {cd:'00927',nm:'群益半導體收益',type:'科技',region:'台灣',px:28.18,chg:-1.74,r20:-11.08,r60:-21.22,r1:57.96,yield:20.33,size:673.3,k9:35},
- {cd:'00892',nm:'富邦台灣半導體',type:'科技',region:'台灣',px:28.83,chg:-0.35,r20:-11.21,r60:-23.53,r1:60.34,yield:22.41,size:124.3,k9:54},
- {cd:'00735',nm:'國泰臺韓科技',type:'科技',region:'國際',px:82.65,chg:-1.02,r20:-10.16,r60:-22.79,r1:76.45,yield:4.84,size:88.3,k9:44},
+ {cd:'0050',nm:'元大台灣50',type:'市值',region:'台灣',px:91.1,chg:0.72,r20:-9.76,r60:-16.54,r1:45.11,yield:1.76,size:24120.3,k9:26},
+ {cd:'006208',nm:'富邦台50',type:'市值',region:'台灣',px:205.65,chg:1.26,r20:-9.75,r60:-16.12,r1:45.7,yield:4.2,size:4010.7,k9:27},
+ {cd:'00692',nm:'富邦公司治理',type:'市值',region:'台灣',px:77.5,chg:0.98,r20:-9.73,r60:-15.33,r1:43.68,yield:4.7,size:474.5,k9:28},
+ {cd:'00922',nm:'國泰台灣領袖50',type:'市值',region:'台灣',px:33.25,chg:1.31,r20:-9.67,r60:-17.43,r1:47.38,yield:12.33,size:716.4,k9:30},
+ {cd:'00850',nm:'元大臺灣ESG永續',type:'市值',region:'台灣',px:76.4,chg:1.33,r20:-9.4,r60:-16.98,r1:46.39,yield:4.58,size:317.3,k9:30},
+ {cd:'00923',nm:'群益台ESG低碳50',type:'市值',region:'台灣',px:32.92,chg:0.89,r20:-9.11,r60:-18.47,r1:46.12,yield:14.46,size:320.6,k9:27},
+ {cd:'00888',nm:'永豐台灣ESG',type:'市值',region:'台灣',px:26.33,chg:0.96,r20:-9.77,r60:-20.38,r1:55.25,yield:18.28,size:null,k9:27},
+ {cd:'009816',nm:'凱基台灣TOP50',type:'市值',region:'台灣',px:13.42,chg:0.83,r20:-10.71,r60:-16.28,r1:null,yield:null,size:null,k9:25},
+ {cd:'00646',nm:'元大S&P500',type:'市值',region:'國際',px:75.1,chg:0.13,r20:-4.51,r60:-1.18,r1:12.01,yield:null,size:493,k9:32},
+ {cd:'00662',nm:'富邦NASDAQ',type:'市值',region:'國際',px:22.53,chg:0.85,r20:-0.62,r60:-6.55,r1:9.37,yield:null,size:1175.4,k9:35},
+ {cd:'0056',nm:'元大高股息',type:'高息',region:'台灣',px:46.84,chg:1.28,r20:-10.53,r60:-13.37,r1:42.03,yield:10.54,size:7300.2,k9:32},
+ {cd:'00878',nm:'國泰永續高股息',type:'高息',region:'台灣',px:28.45,chg:0.89,r20:-10.34,r60:-13.34,r1:49.66,yield:11.74,size:5769,k9:21},
+ {cd:'00919',nm:'群益台灣精選高息',type:'高息',region:'台灣',px:27.31,chg:0.66,r20:-11.76,r60:-13.19,r1:41.14,yield:12.52,size:5651.2,k9:19},
+ {cd:'00929',nm:'復華台灣科技優息',type:'高息',region:'台灣',px:23.19,chg:1.13,r20:-6.53,r60:-16.58,r1:45.3,yield:10.91,size:1459.6,k9:51},
+ {cd:'00713',nm:'元大台灣高息低波',type:'高息',region:'台灣',px:59.9,chg:1.18,r20:-5.07,r60:-4.05,r1:26.96,yield:6.36,size:1000.3,k9:47},
+ {cd:'00940',nm:'元大台灣價值高息',type:'高息',region:'台灣',px:11.27,chg:1.35,r20:-7.01,r60:-11.05,r1:29.1,yield:5.06,size:552.1,k9:39},
+ {cd:'00900',nm:'富邦特選高股息30',type:'高息',region:'台灣',px:16.85,chg:1.26,r20:-8.72,r60:-12.38,r1:32.78,yield:5.04,size:233.7,k9:42},
+ {cd:'00939',nm:'統一台灣高息動能',type:'高息',region:'台灣',px:20.97,chg:0.91,r20:-12.19,r60:-10.08,r1:56.84,yield:5.13,size:241.4,k9:22},
+ {cd:'00915',nm:'凱基優選高股息30',type:'高息',region:'台灣',px:28.51,chg:0.96,r20:-9.17,r60:-11.51,r1:35.83,yield:6.24,size:null,k9:28},
+ {cd:'00679B',nm:'元大美債20年',type:'債券',region:'國際',px:26.54,chg:0.72,r20:0.8,r60:5.48,r1:2.16,yield:4.22,size:1512.9,k9:59},
+ {cd:'00687B',nm:'國泰20年美債',type:'債券',region:'國際',px:27.9,chg:0.79,r20:0.9,r60:5.64,r1:2.27,yield:4.15,size:1056.6,k9:61},
+ {cd:'00757',nm:'統一FANG+',type:'科技',region:'國際',px:128.1,chg:1.26,r20:-5.01,r60:-7.07,r1:4.32,yield:null,size:null,k9:36},
+ {cd:'0052',nm:'富邦科技',type:'科技',region:'台灣',px:52.8,chg:0.57,r20:-9.28,r60:-16.98,r1:46.14,yield:2.27,size:1422.8,k9:26},
+ {cd:'00891',nm:'中信關鍵半導體',type:'科技',region:'台灣',px:27.84,chg:2.09,r20:-8.24,r60:-18.21,r1:65.22,yield:18.32,size:640.1,k9:35},
+ {cd:'00935',nm:'野村臺灣新科技50',type:'科技',region:'台灣',px:45.19,chg:1.78,r20:-8.87,r60:-21.82,r1:61.74,yield:6.71,size:471.4,k9:28},
+ {cd:'00927',nm:'群益半導體收益',type:'科技',region:'台灣',px:28.72,chg:1.92,r20:-6.96,r60:-19.66,r1:60,yield:19.95,size:660,k9:32},
+ {cd:'00892',nm:'富邦台灣半導體',type:'科技',region:'台灣',px:29.34,chg:1.77,r20:-7.74,r60:-21.66,r1:61.83,yield:22.02,size:123.2,k9:48},
+ {cd:'00735',nm:'國泰臺韓科技',type:'科技',region:'國際',px:83.8,chg:1.39,r20:-6.73,r60:-21.68,r1:75.17,yield:4.77,size:87,k9:35},
 ];
 let holds={'0050':10,'0056':30,'00878':50,'2881':20,'2882':10};
-// 加權指數 MACD 市場時鐘（資料庫真實快照 2026/12/09；日柱=DIF-MACD、週柱=週DIF-週MACD，取 TWA00 加權指數）
-const TWMACD={day:150.5,dayPrev:243.5,week:-1282.9,weekPrev:-1271.9};
-const TWIDX={px:38633.29,chg:-343.52,chgpct:-0.88};
-const YTD={'0050':40.67,'006208':40.44,'00692':39.07,'00922':42.57,'00850':42.51,'00923':42.61,'00888':50.32,'00646':10.46,'00662':8.82,'0056':39.69,'00878':45.21,'00919':33.91,'00929':40.93,'00713':23.2,'00940':26.76,'00900':26.93,'00939':50.36,'00915':30.02,'00679B':0.92,'00687B':0.99,'00757':7.07,'0052':41.97,'00891':60.79,'00935':56.95,'00927':53.15,'00892':58.23,'00735':63.31};
+// 加權指數 MACD 市場時鐘（資料庫真實快照 2026/12/10；日柱=DIF-MACD、週柱=週DIF-週MACD，取 TWA00 加權指數）
+const TWMACD={day:119.7,dayPrev:150.5,week:-1275,weekPrev:-1282.9};
+const TWIDX={px:38880.12,chg:246.83,chgpct:0.64};
+const YTD={'0050':41.68,'006208':42.2,'00692':40.42,'00922':44.44,'00850':44.4,'00923':43.88,'00888':51.76,'00646':10.6,'00662':9.74,'0056':41.47,'00878':46.5,'00919':34.8,'00929':42.53,'00713':24.66,'00940':28.51,'00900':28.53,'00939':51.74,'00915':31.26,'00679B':1.65,'00687B':1.79,'00757':8.42,'0052':42.78,'00891':64.15,'00935':59.74,'00927':56.09,'00892':61.03,'00735':65.58};
 const MOMO_TYPES=['市值','科技'];
 const MODEDEF={
  short:{name:'短週期',icon:'🔥',cond:'週MACD 剛翻紅（第一根紅柱）',say:'大趨勢剛醒來，動能最強，衝進去搭順風車。',sort:'ytd'},
@@ -247,7 +247,7 @@ const MODEDEF={
  long:{name:'長週期',icon:'🐢',cond:'週MACD 剛翻綠（第一根綠柱）',say:'長線開始往下走，適合存好幾年的人分批撿便宜。',sort:'size'},
 };
 // 雷達狀態（週/月/年 三週期計分；保護機制由前端套用）
-const RADAR={"0050":{"w":{"st":"ALERT","wp":4,"r10":0.2,"b20":-3.9,"rsi":41.0},"m":{"st":"ALERT","mp":4,"dd60":-22.4,"b60":-12.6},"y":{"st":"MAJOR","dd52":-22.4,"b240":-2.0}},"006208":{"w":{"st":"ALERT","wp":4,"r10":-0.0,"b20":-4.1,"rsi":40.6},"m":{"st":"ALERT","mp":4,"dd60":-22.3,"b60":-12.7},"y":{"st":"MAJOR","dd52":-22.3,"b240":-2.1}},"00692":{"w":{"st":"ALERT","wp":4,"r10":0.3,"b20":-3.9,"rsi":40.8},"m":{"st":"ALERT","mp":4,"dd60":-21.6,"b60":-12.4},"y":{"st":"MAJOR","dd52":-21.6,"b240":-1.4}},"00922":{"w":{"st":"ALERT","wp":4,"r10":1.3,"b20":-3.8,"rsi":41.4},"m":{"st":"ALERT","mp":4,"dd60":-23.8,"b60":-13.6},"y":{"st":"MAJOR","dd52":-23.8,"b240":-1.9}},"00850":{"w":{"st":"ALERT","wp":4,"r10":1.9,"b20":-3.6,"rsi":41.6},"m":{"st":"ALERT","mp":4,"dd60":-23.1,"b60":-13.3},"y":{"st":"MAJOR","dd52":-23.1,"b240":-1.5}},"00923":{"w":{"st":"ALERT","wp":4,"r10":1.8,"b20":-3.4,"rsi":41.6},"m":{"st":"ALERT","mp":4,"dd60":-24.1,"b60":-13.5},"y":{"st":"MAJOR","dd52":-24.1,"b240":-3.1}},"00888":{"w":{"st":"ALERT","wp":4,"r10":1.8,"b20":-3.6,"rsi":40.9},"m":{"st":"ALERT","mp":4,"dd60":-26.2,"b60":-15.3},"y":{"st":"MAJOR","dd52":-26.2,"b240":-2.9}},"009816":{"w":{"st":"ALERT","wp":3,"r10":-0.1,"b20":-4.4,"rsi":39.9},"m":{"st":"ALERT","mp":1,"dd60":-22.0,"b60":-13.1},"y":{"st":"CHEAP","dd52":null,"b240":null}},"00646":{"w":{"st":"NORMAL","wp":1,"r10":1.0,"b20":-1.5,"rsi":41.5},"m":{"st":"CHEAP","mp":0,"dd60":-5.7,"b60":-2.9},"y":{"st":"CHEAP","dd52":-5.7,"b240":2.6}},"00662":{"w":{"st":"NORMAL","wp":4,"r10":2.2,"b20":-1.6,"rsi":40.8},"m":{"st":"ALERT","mp":3,"dd60":-12.3,"b60":-6.5},"y":{"st":"MAJOR","dd52":-12.3,"b240":-1.3}},"00757":{"w":{"st":"NORMAL","wp":3,"r10":2.2,"b20":-2.0,"rsi":41.6},"m":{"st":"ALERT","mp":1,"dd60":-14.8,"b60":-7.6},"y":{"st":"CHEAP","dd52":-14.8,"b240":0.0}},"0052":{"w":{"st":"ALERT","wp":4,"r10":0.7,"b20":-3.4,"rsi":41.6},"m":{"st":"ALERT","mp":4,"dd60":-22.7,"b60":-12.5},"y":{"st":"MAJOR","dd52":-22.7,"b240":-2.5}},"00891":{"w":{"st":"ALERT","wp":4,"r10":4.4,"b20":-2.6,"rsi":43.2},"m":{"st":"ALERT","mp":4,"dd60":-26.0,"b60":-14.1},"y":{"st":"MAJOR","dd52":-26.0,"b240":-1.4}},"00935":{"w":{"st":"ALERT","wp":4,"r10":2.6,"b20":-3.5,"rsi":42.6},"m":{"st":"ALERT","mp":4,"dd60":-30.1,"b60":-16.5},"y":{"st":"MAJOR","dd52":-30.1,"b240":-6.2}},"00927":{"w":{"st":"ALERT","wp":4,"r10":2.9,"b20":-3.0,"rsi":42.6},"m":{"st":"ALERT","mp":4,"dd60":-27.1,"b60":-15.5},"y":{"st":"MAJOR","dd52":-28.4,"b240":-4.2}},"00892":{"w":{"st":"NORMAL","wp":4,"r10":8.8,"b20":-0.4,"rsi":45.2},"m":{"st":"ALERT","mp":4,"dd60":-26.5,"b60":-14.3},"y":{"st":"MAJOR","dd52":-27.1,"b240":-5.2}},"00735":{"w":{"st":"ALERT","wp":4,"r10":7.8,"b20":-0.9,"rsi":44.5},"m":{"st":"ALERT","mp":4,"dd60":-26.3,"b60":-13.3},"y":{"st":"MAJOR","dd52":-30.7,"b240":-3.7}}};
+const RADAR={"0050":{"w":{"st":"ALERT","wp":4,"r10":-1.9,"b20":-2.7,"rsi":42.1},"m":{"st":"ALERT","mp":4,"dd60":-21.8,"b60":-11.7},"y":{"st":"MAJOR","dd52":-21.8,"b240":-1.4}},"006208":{"w":{"st":"ALERT","wp":4,"r10":-1.5,"b20":-2.4,"rsi":42.6},"m":{"st":"ALERT","mp":4,"dd60":-21.3,"b60":-11.4},"y":{"st":"MAJOR","dd52":-21.3,"b240":-1.0}},"00692":{"w":{"st":"ALERT","wp":4,"r10":-1.4,"b20":-2.4,"rsi":42.4},"m":{"st":"ALERT","mp":4,"dd60":-20.9,"b60":-11.3},"y":{"st":"MAJOR","dd52":-20.9,"b240":-0.6}},"00922":{"w":{"st":"ALERT","wp":4,"r10":-1.2,"b20":-2.1,"rsi":43.3},"m":{"st":"ALERT","mp":4,"dd60":-22.8,"b60":-12.2},"y":{"st":"MAJOR","dd52":-22.8,"b240":-0.7}},"00850":{"w":{"st":"ALERT","wp":4,"r10":-1.1,"b20":-1.9,"rsi":43.5},"m":{"st":"ALERT","mp":4,"dd60":-22.1,"b60":-11.9},"y":{"st":"MAJOR","dd52":-22.1,"b240":-0.4}},"00923":{"w":{"st":"ALERT","wp":4,"r10":-1.1,"b20":-2.1,"rsi":42.9},"m":{"st":"ALERT","mp":4,"dd60":-23.5,"b60":-12.5},"y":{"st":"MAJOR","dd52":-23.5,"b240":-2.4}},"00888":{"w":{"st":"ALERT","wp":4,"r10":-0.8,"b20":-2.2,"rsi":42.3},"m":{"st":"ALERT","mp":4,"dd60":-25.5,"b60":-14.2},"y":{"st":"MAJOR","dd52":-25.5,"b240":-2.1}},"009816":{"w":{"st":"ALERT","wp":3,"r10":-2.1,"b20":-3.0,"rsi":41.3},"m":{"st":"ALERT","mp":1,"dd60":-21.3,"b60":-12.2},"y":{"st":"CHEAP","dd52":null,"b240":null}},"00646":{"w":{"st":"NORMAL","wp":1,"r10":-0.1,"b20":-1.1,"rsi":42.2},"m":{"st":"CHEAP","mp":0,"dd60":-5.6,"b60":-2.7},"y":{"st":"CHEAP","dd52":-5.6,"b240":2.7}},"00662":{"w":{"st":"ALERT","wp":4,"r10":1.2,"b20":-0.7,"rsi":43.5},"m":{"st":"ALERT","mp":3,"dd60":-11.5,"b60":-5.6},"y":{"st":"MAJOR","dd52":-11.5,"b240":-0.5}},"00757":{"w":{"st":"NORMAL","wp":3,"r10":1.5,"b20":-0.5,"rsi":45.1},"m":{"st":"ALERT","mp":1,"dd60":-13.7,"b60":-6.3},"y":{"st":"CHEAP","dd52":-13.7,"b240":1.3}},"0052":{"w":{"st":"ALERT","wp":4,"r10":-1.2,"b20":-2.4,"rsi":42.5},"m":{"st":"ALERT","mp":4,"dd60":-22.3,"b60":-11.7},"y":{"st":"MAJOR","dd52":-22.3,"b240":-2.1}},"00891":{"w":{"st":"ALERT","wp":4,"r10":2.6,"b20":-0.1,"rsi":45.7},"m":{"st":"ALERT","mp":3,"dd60":-24.4,"b60":-12.1},"y":{"st":"MAJOR","dd52":-24.4,"b240":0.5}},"00935":{"w":{"st":"ALERT","wp":4,"r10":0.2,"b20":-1.4,"rsi":44.5},"m":{"st":"ALERT","mp":4,"dd60":-28.9,"b60":-14.7},"y":{"st":"MAJOR","dd52":-28.9,"b240":-4.7}},"00927":{"w":{"st":"ALERT","wp":4,"r10":0.5,"b20":-0.8,"rsi":44.9},"m":{"st":"ALERT","mp":4,"dd60":-25.7,"b60":-13.5},"y":{"st":"MAJOR","dd52":-27.1,"b240":-2.5}},"00892":{"w":{"st":"NORMAL","wp":4,"r10":6.2,"b20":1.8,"rsi":47.2},"m":{"st":"ALERT","mp":4,"dd60":-25.2,"b60":-12.4},"y":{"st":"MAJOR","dd52":-25.8,"b240":-3.7}},"00735":{"w":{"st":"NORMAL","wp":4,"r10":5.3,"b20":0.8,"rsi":46.2},"m":{"st":"ALERT","mp":4,"dd60":-25.3,"b60":-11.7},"y":{"st":"MAJOR","dd52":-29.7,"b240":-2.5}}};
 const RSTATUS={CHEAP:['便宜','var(--g0)','#fff'],NORMAL:['普通','#eef4f9','var(--sub)'],HOT:['過熱','var(--r2c)','#fff'],ALERT:['修正警戒','var(--sun)','#5a4500'],MAJOR:['大修正中','var(--brandD)','#fff'],PROT:['🛡 保護中','var(--sky1)','#fff'],COOL:['❄ 冷卻中','#dceaf4','#3d5366']};
 const RDESC={
  w:{CHEAP:'短線跌深，且下跌力道開始放緩。',NORMAL:'短線沒有明顯便宜，也沒有明顯過熱。',HOT:'短線漲幅偏高，追價風險上升。',ALERT:'價格雖然跌深，但下跌力道仍在擴大。',PROT:'短線雖跌深，但上層週期風險升高，已暫停週級別便宜訊號。',COOL:'已完成參與標記，暫停連續提示，避免短時間反覆追同一訊號。'},
@@ -386,20 +386,20 @@ function openHelp(){
 }
 function closeHelp(){document.getElementById('hmodal').classList.remove('open');}
 
-// 穩定金融股池（近12月實際配息／2026/12/09 現價；殖利率=近一年現金股利/現價，連配年數沿用）
+// 穩定金融股池（近12月實際配息／2026/12/10 現價；殖利率=近一年現金股利/現價，連配年數沿用）
 const FIN=[
- {cd:'2892',nm:'第一金',px:35.05,yield:3.71,yrs:22},
- {cd:'2884',nm:'玉山金',px:39,yield:3.59,yrs:17},
- {cd:'2886',nm:'兆豐金',px:45.5,yield:3.85,yrs:24},
- {cd:'2880',nm:'華南金',px:42.2,yield:3.2,yrs:23},
- {cd:'2801',nm:'彰銀',px:25.15,yield:3.18,yrs:20},
- {cd:'2891',nm:'中信金',px:60.4,yield:4.14,yrs:19},
- {cd:'5880',nm:'合庫金',px:26.05,yield:3.07,yrs:23},
+ {cd:'2892',nm:'第一金',px:36.25,yield:3.59,yrs:22},
+ {cd:'2884',nm:'玉山金',px:39.7,yield:3.53,yrs:17},
+ {cd:'2886',nm:'兆豐金',px:46.45,yield:3.77,yrs:24},
+ {cd:'2880',nm:'華南金',px:41.45,yield:3.26,yrs:23},
+ {cd:'2801',nm:'彰銀',px:25.45,yield:3.14,yrs:20},
+ {cd:'2891',nm:'中信金',px:60.3,yield:4.15,yrs:19},
+ {cd:'5880',nm:'合庫金',px:26.2,yield:3.05,yrs:23},
  {cd:'2881',nm:'富邦金',px:123,yield:3.46,yrs:17},
- {cd:'2887',nm:'台新金',px:31.75,yield:3.15,yrs:16},
- {cd:'2882',nm:'國泰金',px:93.6,yield:3.74,yrs:17},
- {cd:'2890',nm:'永豐金',px:36,yield:3.06,yrs:17},
- {cd:'2885',nm:'元大金',px:61.3,yield:2.94,yrs:15},
+ {cd:'2887',nm:'台新金',px:32.1,yield:3.12,yrs:16},
+ {cd:'2882',nm:'國泰金',px:95.6,yield:3.66,yrs:17},
+ {cd:'2890',nm:'永豐金',px:36.5,yield:3.01,yrs:17},
+ {cd:'2885',nm:'元大金',px:62.2,yield:2.89,yrs:15},
 ];
 let dreamMonths=36, dreamFilled=0, dreamIncV=10000;
 function calcDream(){
@@ -445,11 +445,11 @@ function dreamStep(){ if(dreamFilled<dreamMonths){dreamFilled++;renderProgress()
 
 // 功能3：個股低檔評價（營收創歷史新高+量≥1億+日K低檔，近日真實快照）
 const CHEAP=[
- {cd:'6739',nm:'竹陞科技',px:635,chg:-4.08,k9:36,bias:-27.7,pe:19.8,cash:13,maxY:2.28},
- {cd:'3706',nm:'神達',px:61.8,chg:2.15,k9:75,bias:-14.6,pe:10.6,cash:3,maxY:6.3},
- {cd:'6285',nm:'啟碁',px:197.5,chg:-2.23,k9:43,bias:-9.2,pe:14,cash:4.302,maxY:4.03},
- {cd:'6907',nm:'雅特力-KY',px:100.5,chg:-0.99,k9:45,bias:-30.9,pe:11.9,cash:0.994,maxY:0.7},
- {cd:'3167',nm:'大量',px:618,chg:-2.22,k9:41,bias:-25.2,pe:20.3,cash:3.915,maxY:7.07},
+ {cd:'6739',nm:'竹陞科技',px:652,chg:2.68,k9:34,bias:-24.8,pe:20.4,cash:13,maxY:2.28},
+ {cd:'3706',nm:'神達',px:62.3,chg:0.81,k9:76,bias:-13.5,pe:10.6,cash:3,maxY:6.3},
+ {cd:'6285',nm:'啟碁',px:211,chg:6.84,k9:46,bias:-2.9,pe:15,cash:4.302,maxY:4.03},
+ {cd:'6907',nm:'雅特力-KY',px:109,chg:8.46,k9:57,bias:-24.3,pe:12.9,cash:0.994,maxY:0.7},
+ {cd:'3167',nm:'大量',px:619,chg:0.16,k9:32,bias:-24.7,pe:20.3,cash:3.915,maxY:7.07},
 ];
 function cheapEval(d){
   const yNow=d.cash/d.px*100, isDiv=yNow>=3;
@@ -496,7 +496,7 @@ function openCheap(cd){
 }
 
 // 功能4：持股股利行事曆
-const TODAY='20261209';
+const TODAY='20261210';
 const DIVDATES={'00687B':['20261216','20270112'],'00713':['20261221','20270111'],'00900':['20261216','20270112'],'00915':['20261216','20270113'],'00919':['20261216','20270113']};
 const ETF_MONTH=['00878','00919','00929','00940','00939'], ETF_HALF=['0050','006208','00646','00662'];
 function freqOf(cd,kind){ if(kind!=='ETF')return '年配'; if(ETF_MONTH.includes(cd))return '月配'; if(ETF_HALF.includes(cd))return '半年配'; return '季配'; }
@@ -528,29 +528,29 @@ function renderWatch(){
       <button onclick="removeHold('${e.cd}')" style="background:none;border:0;color:var(--sub);font-size:18px;align-self:flex-start">✕</button>
     </div>`).join('')||'<div class="vsub">尚未加入持股，用上方選單加入。</div>';
 }
-// 功能5：世界盃ETF（美股ETF淨值表 前20大，依基金淨資產；資料日 2026/12/08）
-const US_LATEST='20261208';
+// 功能5：世界盃ETF（美股ETF淨值表 前20大，依基金淨資產；資料日 2026/12/09）
+const US_LATEST='20261209';
 const USETF=[
- {cd:'VOO',nm:'Vanguard S&P 500 ETF',nav:666,chg:3.18,chgpct:0.48},
- {cd:'IVV',nm:'iShares Core S&P 500 ETF',nav:727.77,chg:3.48,chgpct:0.48},
- {cd:'VTI',nm:'Vanguard Morningstar Total Stock Market ETF',nav:357.76,chg:1.64,chgpct:0.46},
- {cd:'VEA',nm:'Vanguard FTSE Developed Markets ETF',nav:67.72,chg:0.09,chgpct:0.13},
- {cd:'VUG',nm:'Vanguard Morningstar Growth ETF',nav:80.23,chg:0.7,chgpct:0.88},
- {cd:'VTV',nm:'Vanguard Morningstar Value ETF',nav:223.61,chg:0.18,chgpct:0.08},
- {cd:'IEFA',nm:'iShares Core MSCI EAFE ETF',nav:94.26,chg:-0.03,chgpct:-0.03},
- {cd:'BND',nm:'Vanguard Total Bond Market ETF',nav:70.87,chg:-0.07,chgpct:-0.1},
- {cd:'VXUS',nm:'Vanguard Total International Stock ETF',nav:80.11,chg:0.18,chgpct:0.23},
- {cd:'IEMG',nm:'iShares Core MSCI Emerging Markets ETF',nav:71.32,chg:0.45,chgpct:0.63},
- {cd:'VGT',nm:'Vanguard Information Technology ETF',nav:104.5,chg:1.46,chgpct:1.42},
- {cd:'GLD',nm:'SPDR Gold Shares',nav:346.95,chg:0.4,chgpct:0.12},
- {cd:'SCHD',nm:'Schwab US Dividend Equity ETF',nav:35.55,chg:0.09,chgpct:0.25},
- {cd:'SGOV',nm:'iShares 0-3 Month Treasury Bond ETF',nav:100.48,chg:0.01,chgpct:0.01},
- {cd:'VIG',nm:'Vanguard Dividend Appreciation ETF',nav:245.06,chg:1.08,chgpct:0.44},
- {cd:'VWO',nm:'Vanguard FTSE Emerging Markets ETF',nav:53.7,chg:0.24,chgpct:0.45},
- {cd:'IWF',nm:'iShares Russell 1000 Growth ETF',nav:108.71,chg:0.61,chgpct:0.56},
- {cd:'VO',nm:'Vanguard Morningstar Mid-Cap ETF',nav:80.84,chg:0.07,chgpct:0.09},
- {cd:'ITOT',nm:'iShares Core S&P Total U.S. Stock Market ETF',nav:158.53,chg:0.74,chgpct:0.47},
- {cd:'BNDX',nm:'Vanguard Total International Bond ETF',nav:47.73,chg:0.04,chgpct:0.08},
+ {cd:'IVV',nm:'iShares Core S&P 500 ETF',nav:727.88,chg:0.11,chgpct:0.01},
+ {cd:'QQQ',nm:'Invesco QQQ Trust Series I',nav:653.76,chg:3.92,chgpct:0.6},
+ {cd:'IEFA',nm:'iShares Core MSCI EAFE ETF',nav:94.58,chg:0.32,chgpct:0.34},
+ {cd:'IEMG',nm:'iShares Core MSCI Emerging Markets ETF',nav:71.85,chg:0.53,chgpct:0.74},
+ {cd:'GLD',nm:'SPDR Gold Shares',nav:347.31,chg:0.37,chgpct:0.11},
+ {cd:'SGOV',nm:'iShares 0-3 Month Treasury Bond ETF',nav:100.49,chg:0.01,chgpct:0.01},
+ {cd:'IJH',nm:'iShares Core S&P Mid-Cap ETF',nav:72.98,chg:0.41,chgpct:0.56},
+ {cd:'IWF',nm:'iShares Russell 1000 Growth ETF',nav:109.14,chg:0.43,chgpct:0.4},
+ {cd:'QQQM',nm:'Invesco NASDAQ 100 ETF',nav:269.19,chg:1.62,chgpct:0.6},
+ {cd:'RSP',nm:'Invesco S&P 500 Equal Weight ETF',nav:218.25,chg:0.41,chgpct:0.19},
+ {cd:'IJR',nm:'iShares Core S&P Small Cap ETF',nav:137.39,chg:0.93,chgpct:0.68},
+ {cd:'ITOT',nm:'iShares Core S&P Total U.S. Stock Market ETF',nav:158.65,chg:0.12,chgpct:0.08},
+ {cd:'IWD',nm:'iShares Russell 1000 Value ETF',nav:256.59,chg:-0.65,chgpct:-0.25},
+ {cd:'EFA',nm:'iShares MSCI EAFE ETF',nav:101.58,chg:0.29,chgpct:0.29},
+ {cd:'IWM',nm:'iShares Russell 2000 ETF',nav:272.29,chg:1.85,chgpct:0.68},
+ {cd:'IVW',nm:'iShares S&P 500 Growth ETF',nav:124.85,chg:0.11,chgpct:0.09},
+ {cd:'IWR',nm:'iShares Russell Midcap ETF',nav:109.59,chg:0.34,chgpct:0.31},
+ {cd:'IXUS',nm:'iShares Core MSCI Total International Stock ETF',nav:90.1,chg:0.42,chgpct:0.47},
+ {cd:'IAU',nm:'iShares Gold Trust',nav:71.23,chg:0.08,chgpct:0.11},
+ {cd:'DFAC',nm:'U.S. Core Equity 2 Portfolio: ETF Class Shares',nav:43.39,chg:0.07,chgpct:0.16},
 ];
 function renderWorld(){
   document.getElementById('worldList').innerHTML=USETF.map((d,i)=>{
